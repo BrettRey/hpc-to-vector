@@ -11,5 +11,11 @@
 *.fls
 *.synctex.gz
 
+# PDF output
+main.pdf
+
+# Literature PDFs (too large for git)
+literature/
+
 # macOS
 .DS_Store
