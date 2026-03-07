@@ -4,17 +4,17 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**Working title:** "From cluster geometry to stabilizer claims: an SPC/HPC framework for vector semantics"
+**Working title:** "Vectors as property clusters: identity, limits, and escalation criteria"
 **Author:** Brett Reynolds (Humber Polytechnic & University of Toronto)
-**Stage:** Pre-drafting (groundwork complete; no prose yet)
+**Stage:** Drafting (Section 4 revised for identity framing; Sections 1--3, 5--7 outlined or TODO)
 **Sibling project:** `vector-grounding-problem_response` (a reply paper; keep the two projects distinct -- see `docs/groundwork/04-contribution-boundary.md`)
 **Feeds into:** HPC book ("Words That Won't Hold Still")
 
 ## Core Argument
 
-Embedding spaces recover cluster profiles of use and co-variation. These profiles support SPC-style kind talk by default. Stronger HPC language is warranted only where identifiable stabilizers (not just training objectives) maintain those profiles under perturbation or drift. Referential anchoring remains a separate burden that cluster geometry alone can't discharge.
+Embedding clusters and property clusters are structurally identical and share the same predictive/inductive role. The question isn't whether the parallel holds but how deep it goes. SPC-level stability is the default; HPC language is earned only where identifiable constitutive/maintaining mechanisms (not just etiological training) support clusters under perturbation or drift. Referential anchoring remains a separate burden that cluster geometry alone can't discharge.
 
-**Novelty over Otsuka (2024):** Otsuka maps concept traditions onto ML model families. This paper asks a different question: when does embedding geometry *earn* SPC- or HPC-style explanatory language? The answer requires three disciplines: mechanism criteria, a geometry/reference split, and level-of-analysis control.
+**Novelty over Otsuka (2024):** Not a bridge paper -- the structure is already identical. The contribution is showing where the identity earns what, using Glennan's etiological/constitutive distinction, a geometry/reference split, and level discipline.
 
 ## Key Terminology
 
@@ -23,29 +23,29 @@ These terms have locked working definitions in `docs/groundwork/03-definitions-s
 | Term | Scope |
 |------|-------|
 | SPC (Stable Property Cluster) | Default bridge vocabulary for embedding geometry |
-| HPC (Homeostatic Property Cluster) | Earned escalation; requires identifiable stabilizers |
-| Cluster profile | Multi-property signature in representation space |
-| Stabilizing mechanism | Organization that preserves a cluster under perturbation/drift |
+| HPC (Homeostatic Property Cluster) | Earned escalation; requires identifiable constitutive/maintaining mechanisms |
+| Cluster profile | Multi-property signature in representation space; IS a property cluster in the SPC/HPC sense |
+| Stabilizing mechanism | Constitutive/maintaining mechanism (Glennan) that preserves a cluster; training objectives are etiological, not stabilizers |
 | Referential anchoring | World-linking constraints beyond cluster geometry |
-| Level of analysis | Token vectors, type vectors, layers, models, deployed pipelines |
+| Level of analysis | Token vectors, type vectors, attention heads, features/directions, circuits, layers, models, deployed pipelines |
 
 ## Paper Structure
 
 See `docs/groundwork/13-lean-paper-structure.md` for the full spine. Summary:
 
-1. **Introduction** -- gap, thesis, scope limits
-2. **Why SPC first, HPC second** -- the SPC/HPC distinction; SPC as default
-3. **What embedding geometry gives you** -- cluster profiles, caveats, what it doesn't give
-4. **Escalation criteria** (core section) -- the ladder from geometry to SPC to HPC to reference
-5. **Worked example** -- the framework applied to a concrete case
-6. **Reference as separate burden** -- externalist constraints, short
-7. **Conclusion** -- escalation rule, geometry/reference split, testable predictions
+1. **Introduction** (~800 words) -- identity thesis, two legs (structure + induction), where it breaks, novelty over Otsuka
+2. **Property clusters and vector clusters** (~1,200 words) -- structural identity, predictive identity, where it breaks (mechanisms, reference)
+3. **What the cluster gives you and what it doesn't** (~1,200 words) -- cluster profiles, levels, geometric caveats
+4. **Escalation criteria** (~2,800 words, DRAFTED) -- four-rung ladder from geometry to reference; Glennan etiological/constitutive; Craver & Darden schema adequacy; mech interp evidence
+5. **Worked example: induction heads** (~1,500 words) -- the ladder applied to real published results
+6. **Why reference remains a separate burden** (~800 words) -- geometry/reference split, concept erasure as negative evidence
+7. **Conclusion** (~600 words) -- identity thesis restated, three testable predictions
 
 ## Drafting Guardrails
 
 - **SPC is the default.** Don't use "HPC" where only clustering or stability is visible. The paper's credibility depends on not inflating.
 - **Level-explicit always.** Every major claim must specify whether it concerns token embeddings, type embeddings, layers, models, or deployed pipelines. If a claim isn't level-specific, treat it as suspect.
-- **Training is not automatically homeostasis.** A loss function produces geometry; it doesn't necessarily supply drift resistance or correction in Boyd's sense.
+- **Training is etiological, not constitutive.** A loss function produces geometry (Glennan: etiological); it doesn't necessarily supply drift resistance or correction (Glennan: constitutive/maintaining). This distinction is load-bearing for Section 4.3.
 - **Reference doesn't come free.** Don't let downstream task success or probe success stand in for anchoring.
 - **Section 5 is load-bearing.** Without the worked example, the paper stays schematic and risks reading as redescription.
 

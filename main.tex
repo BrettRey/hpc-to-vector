@@ -5,11 +5,11 @@
 
 % Update PDF metadata
 \hypersetup{
-  pdftitle={From cluster geometry to stabilizer claims: an SPC/HPC framework for vector semantics}
+  pdftitle={Vectors as property clusters: identity, limits, and escalation criteria}
 }
 
-\title{From cluster geometry to stabilizer claims:\\
-an SPC/HPC framework for vector semantics}
+\title{Vectors as property clusters:\\
+identity, limits, and escalation criteria}
 \author{Brett Reynolds \orcidlink{0000-0003-0073-7195}%
 \thanks{Contact: \href{mailto:brett.reynolds@humber.ca}{brett.reynolds@humber.ca}}\\
 Humber Polytechnic \& University of Toronto}
@@ -19,103 +19,125 @@ Humber Polytechnic \& University of Toronto}
 \maketitle
 
 \begin{abstract}
-TODO: Write abstract here.
+Embedding clusters and property clusters share the same clustering structure~-- items with co-occurring features occupying overlapping regions~-- and, more importantly, the same epistemic function. Both involve co-occurring features that license inductive projection from observed to unobserved properties. But the identity breaks at two points: most embedding clusters lack the constitutive or maintaining mechanisms that HPC kinds require, and cluster geometry is silent on whether representations track worldly states. This paper develops these break-points into a four-rung escalation ladder (geometry~$\rightarrow$~SPC stability~$\rightarrow$~HPC stabilization~$\rightarrow$~reference) operationalized by four discriminating tests: drift behaviour, intervention sensitivity, correction or recovery, and deployment feedback. A worked example~-- induction heads in transformer language models~-- demonstrates that the framework discriminates: the same system scores differently on different tests at different levels of analysis. SPC is the appropriate default vocabulary for embedding clusters. HPC language is earned only where identifiable maintaining mechanisms preserve cluster profiles under perturbation. Reference remains a separate burden that cluster geometry alone can't discharge.
 \end{abstract}
 
 %% ============================================================
-%% SECTION 1: INTRODUCTION
+%% SECTION 1: INTRODUCTION (~800 words)
 %% ============================================================
 \section{Introduction}
 
-% Outline (not yet prose):
-% - Para 1 (gap): Researchers slide from embedding geometry to semantic
-%   or referential conclusions without specifying the strength of claim
-%   the evidence supports. Otsuka (2024) bridges concept traditions and
-%   ML model families, but the bridge lacks mechanism criteria,
-%   a geometry/reference split, and level-of-analysis discipline.
-% - Para 2 (thesis): This paper proposes an escalation ladder from raw
-%   cluster profiles through SPC-level stability to HPC-level stabilizer
-%   stories, with reference as a separate burden. Novelty is tripartite:
-%   mechanism-sensitive, reference-sensitive, level-explicit.
-% - Para 3 (scope limits): The paper doesn't commit to a realism verdict,
-%   doesn't re-argue teleosemantics, and doesn't serve as a point-by-point
-%   reply to any single target.
+An HPC kind is a cluster of co-occurring properties held together by a mechanism that explains the co-occurrence \citep{boyd1991}. A vector representation is a point in $n$-dimensional space where items with shared features cluster. The structural parallel is immediate, but the interesting claim is functional. The identity has two legs: clustering structure and inductive role (HPC kinds support projectibility from observed to unobserved properties; embedding clusters do the same~-- that's what next-token prediction is).
 
-TODO: Draft introduction.
+The identity breaks at two points. First, most embedding clusters lack constitutive or maintaining mechanisms in \posscite{glennan_2017_new_mechanical_philosophy} sense. Training is etiological: gradient descent over a loss function produced the geometry. Whether anything currently maintains it under perturbation or drift is a separate, empirical question. Second, most clusters lack referential anchoring. Cluster structure is internal; whether it tracks worldly states is external. These two break-points structure a four-rung escalation ladder: geometry~$\rightarrow$~SPC stability~$\rightarrow$~HPC stabilization~$\rightarrow$~reference.
+
+This paper develops the identity thesis, maps its limits, and operationalizes the escalation. Section~\ref{sec:identity} argues that embedding clusters and property clusters share the same structure and the same predictive function. Section~\ref{sec:geometry} characterizes what cluster profiles look like across different objectives and levels of analysis, and identifies what geometry alone can't tell you. Section~\ref{sec:escalation}~-- the core section~-- introduces four operational tests (drift, intervention, correction, deployment feedback) that determine when mechanism language is earned, drawing on \posscite{glennan_2017_new_mechanical_philosophy} etiological/constitutive distinction and \posscite{craver_darden_2013_in_search_of_mechanisms} schema-adequacy framework. Section~\ref{sec:worked-example} applies the ladder to induction heads in transformer language models as a test case. Section~\ref{sec:reference} argues that reference remains a separate burden that cluster geometry can't discharge, even when the identity otherwise holds.
+
+\textcite{otsuka_2024_ml_structure_of_concepts} maps concept traditions onto ML model families, connecting philosophical and machine-learning approaches in a shared formal framework. This paper asks a different question: given that the structural parallel exists, when does embedding geometry \emph{earn} SPC- or HPC-style explanatory language? The answer requires three disciplines that a bridge mapping doesn't supply: mechanism criteria for when stability becomes stabilization, a geometry/reference split that keeps internal structure separate from worldly tracking, and level-of-analysis control extended to sub-layer objects (attention heads, features, circuits).
+
+Scope limits. This paper offers no realism verdict~-- it doesn't adjudicate whether embedding clusters are \enquote{real} kinds in any metaphysically loaded sense. It develops no full teleosemantic argument for LLM reference~-- \textcite{coelho_mollo_milliere_2026_vector_grounding_problem} provide that, and Section~\ref{sec:reference} engages their account. It isn't a point-by-point reply to any single target. The contribution is a framework: identity thesis, operational tests, escalation criteria, and a worked example that shows the framework discriminating where it matters.
 
 %% ============================================================
-%% SECTION 2: WHY SPC FIRST, HPC SECOND
+%% SECTION 2: PROPERTY CLUSTERS AND VECTOR CLUSTERS (~1,200 words)
+%% Replaces old Sections 2 ("Why SPC first") and 3 ("What geometry
+%% gives you"). The identity thesis eliminates the bridge-building
+%% preamble.
 %% ============================================================
-\section{Why SPC first, HPC second}
+\section{Property clusters and vector clusters}
+\label{sec:identity}
 
-% Outline (locked):
-%
-% 2.1  The SPC/HPC distinction
-% - Boyd's HPC account: natural kinds are clusters of co-occurring
-%   properties maintained by homeostatic mechanisms.
-% - Slater's SPC revision: emphasise stability over mechanism.
-%   "Rather than emphasizing homeostasis or causal mechanism, the SPC
-%   account emphasizes the stability of a property cluster over the
-%   various ways stability may be maintained" (Slater 2015, p.1).
-% - Martinez's pressure: ground-free stability risks explanatory collapse.
-%   The epistemic value of kinds depends on some ground binding a kind's
-%   properties (Martinez 2017, p.1).
-% - Onishi & Serpico: "the notion of homeostatic mechanism has never been
-%   fully explicated" (2021, p.1). This motivates operationalisation
-%   rather than abandonment.
-%
-% 2.2  SPC as the default bridge vocabulary
-% - Embedding clusters show stability (recoverable structure across
-%   training runs, probing convergence) but rarely identified stabilizers.
-% - SPC captures this: stable, explanatorily useful, mechanism-agnostic.
-% - HPC is reserved for cases with identifiable stabilizers (Section 4).
-%
-% 2.3  What this section does not do
-% - No general history of natural kinds.
-% - No full treatment of essentialism, conventionalism, or promiscuous
-%   realism. Those debates are relevant but not the paper's contribution.
-%
-% Sources: Slater 2015, Martinez 2017, Onishi & Serpico 2021,
-%          Kendig & Grey 2020, Bird 2018.
+The central claim of this paper is that embedding clusters and property clusters share the same clustering structure and~-- more importantly~-- the same inductive function. This section develops the identity in two steps (structural and predictive) and then identifies two break-points where it falters.
 
-TODO: Draft Section 2.
+\subsection{The structural identity}
+\label{subsec:structural-identity}
+
+\textcite{boyd1991} defines natural kinds as \enquote{clusters of properties whose co-occurrence is somehow explained or produced by homeostatic mechanisms} \citep[p.~91]{glennan_2017_new_mechanical_philosophy}. On this account, a kind isn't an essence shared by all members but a cluster of properties that tend to co-occur~-- feathers, beaks, hollow bones, flight~-- held together by something that explains the co-occurrence.
+
+A vector cluster is this same structure. Each dimension of a learned representation space encodes a property-like feature. Items sharing features occupy overlapping regions. The cluster profile~-- the pattern of co-occurring features that characterizes a region~-- is a property cluster in Boyd's sense. The question isn't whether the structural parallel holds (it does, by construction) but what explanatory language the parallel earns.
+
+A skeptic might object that any feature space produces clusters, making the identity trivially true. That objection targets the wrong leg: the nontrivial claim is functional, not structural. Both property clusters and embedding clusters license inductive projection from observed to unobserved properties~-- and that functional identity is what makes the escalation ladder nontrivial (Section~\ref{subsec:predictive-identity}).
+
+\textcite{slater_2015_different_kind_property_cluster_kind} offers a useful starting point. His \term{Stable Property Cluster} account \enquote{emphasizes the stability of a property cluster over the various ways stability may be maintained} (p.~1). SPC drops the homeostatic-mechanism requirement: what matters is that the cluster is stable, not that we can identify what makes it so. This is exactly the epistemic situation for most embedding clusters. A Word2Vec model produces stable neighbourhoods~-- \mention{dog}, \mention{cat}, and \mention{hamster} cluster reliably~-- but we can't point to a specific maintaining mechanism that keeps them together. SPC is the right default vocabulary.
+
+But SPC isn't the whole story. \textcite{martinez_2017_stable_property_clusters_and_grounds} argues that \enquote{the epistemic value of natural kinds depends on the existence of some ground\ldots that binds the kind's properties together} (p.~1). Stability without grounds risks explanatory collapse: the cluster holds, but we can't say why, and we can't predict when it'll stop holding. \textcite{onishi_serpico_2021_hpc_without_mechanisms} raise a related concern: \enquote{the notion of homeostatic mechanism has never been fully explicated} (p.~1), which means that upgrading from SPC to HPC requires explicit criteria for what counts as a maintaining mechanism. The SPC/HPC distinction thus becomes a question about depth. Section~\ref{sec:escalation} provides the operational criteria for answering it.
+
+\subsection{The predictive identity}
+\label{subsec:predictive-identity}
+
+The structural identity alone might be trivially true. Any set of features defined over a domain produces a property cluster of some sort. The nontrivial claim is about function: property clusters and embedding clusters do the same epistemic work.
+
+HPC kinds support \term{projectibility}: observing some properties of a kind's members licenses prediction of others. Knowing that something has feathers, a beak, and hollow bones lets you predict (defeasibly) that it flies, lays eggs, and has a four-chambered heart. The observed properties serve as evidence for the unobserved ones because they co-occur reliably and (in the HPC case) are held together by a mechanism that explains the co-occurrence.
+
+Embedding clusters do the same thing. Next-token prediction is inductive projection from partial cluster profiles. The model observes a sequence of tokens~-- a partial specification of which region of representation space is relevant~-- and predicts the next token by projecting from observed features to unobserved ones. A language model that has seen \mention{The veterinarian examined the} doesn't retrieve a stored completion; it projects from the cluster profile activated by the context (medical, animal, professional) to predict tokens consistent with that profile (\mention{dog}, \mention{cat}, \mention{patient}).
+
+The parallel runs deeper than clustering alone. Both clusters serve the same epistemic function~-- licensing inductive projection from observed to unobserved properties~-- and do so via the same mechanism: exploiting the statistical structure of co-occurrence. The difference is that HPC kinds in biology have an external explanatory target (the causal structure of the world), while embedding clusters have an internal one (the distributional structure of the training data). This difference matters for reference (Section~\ref{sec:reference}) but not for the structural and predictive identity.
+
+\subsection{Where the identity breaks}
+\label{subsec:identity-breaks}
+
+The identity has two break-points, and they structure the rest of the paper.
+
+First, \textbf{mechanisms}. HPC kinds require maintaining mechanisms~-- not just that properties co-occur, but that something holds them together. \textcite{glennan_2017_new_mechanical_philosophy} distinguishes \term{etiological mechanisms} (the historical processes that produced a system) from \term{constitutive} or \term{maintaining mechanisms} (what currently sustains it). Training is etiological: gradient descent over a loss function produced the geometry. Whether anything maintains that geometry under perturbation or drift requires evidence beyond the training story. Most embedding clusters have clear etiological stories and no identified maintaining mechanisms. Section~\ref{sec:escalation} develops escalation criteria for deciding when HPC-level mechanism language is warranted.
+
+Second, \textbf{reference}. HPC kinds are supposed to refer~-- \term{dog} picks out dogs, not just a cluster of properties. Cluster geometry is internal: it reflects distributional regularities in the training data. Whether it tracks anything in the world is a further question that geometry alone can't answer. Section~\ref{sec:reference} argues that referential anchoring is a separate burden that cluster evidence can't discharge.
 
 %% ============================================================
-%% SECTION 3: WHAT EMBEDDING GEOMETRY GIVES YOU
+%% SECTION 3: WHAT THE CLUSTER GIVES YOU AND WHAT IT DOESN'T (~1,200 words)
 %% ============================================================
-\section{What embedding geometry gives you}
+\section{What the cluster gives you and what it doesn't}
+\label{sec:geometry}
 
-% Outline (locked):
-%
-% 3.1  Cluster profiles under diverse objectives
-% - Predictive objectives (Word2Vec): neighbourhood from prediction context.
-% - Co-occurrence objectives (GloVe): neighbourhood from global statistics.
-% - Contextual models (BERT, GPT): token-level geometry varies by layer
-%   and context; type-level geometry is an average over contexts.
-% - Key point: all produce cluster profiles, but the profiles are
-%   objective-, layer-, and regime-sensitive. "The same word" lives in
-%   different geometric neighbourhoods depending on the training setup.
-%
-% 3.2  What geometry does not give you
-% - Correctness norms: geometry reflects training data, not truth.
-% - Referential anchoring: cluster structure is internal; it doesn't
-%   by itself latch onto worldly entities.
-% - Stability guarantees: a snapshot cluster can vanish under retraining,
-%   data shift, or objective change.
-%
-% 3.3  Caveats on similarity metrics
-% - Anisotropy: cosine distances in contextual embeddings are unreliable
-%   without correction (Ethayarajh 2019).
-% - Disentanglement: unsupervised factor recovery is impossible without
-%   inductive biases (Locatello et al. 2019).
-% - Goal-dependence: interpreting cluster profiles requires specifying
-%   what the geometry is supposed to recover (Emerson 2020).
-%
-% Sources: Mikolov et al. 2013, Pennington et al. 2014,
-%          Ethayarajh 2019, Emerson 2020, Locatello et al. 2019,
-%          Tishby 2015.
+Section~\ref{sec:identity} argued that embedding clusters are property clusters~-- structurally and functionally. This section maps what that identity delivers and where it falls short. The point is practical: before the escalation ladder can do its work, you need to know what a cluster profile looks like, which levels of analysis are available, and what geometric evidence alone can't tell you.
 
-TODO: Draft Section 3.
+\subsection{Cluster profiles under different objectives}
+
+Different training objectives produce different cluster profiles, but all produce cluster profiles. Predictive objectives like Word2Vec \citep{mikolov_chen_corrado_dean_2013_word2vec} build neighbourhoods from prediction context: words that predict similar contexts end up close together. Co-occurrence objectives like GloVe \citep{pennington_socher_manning_2014_glove} build neighbourhoods from global statistics: the geometry reflects log co-occurrence ratios across the whole corpus. Both yield cluster profiles in the sense of Section~\ref{sec:identity}~-- patterns of co-occurring features that characterize regions of representation space.
+
+Contextual models (BERT, GPT) complicate the picture. Token-level representations vary by layer and context: the vector for \mention{bank} in \mention{river bank} differs from \mention{bank} in \mention{bank account}, and both differ across layers. Type-level geometry~-- what you get by averaging token representations across contexts~-- is a derived quantity, not a primitive. \textcite{ethayarajh_2019_contextual_embeddings_anisotropy} shows that upper layers produce more context-specific representations, so what counts as \enquote{the} cluster for a word depends on which layer you look at and how you aggregate.
+
+The key point: all these systems produce cluster profiles, but the profiles are sensitive to the objective, the layer, and the aggregation method. A cluster profile isn't a fixed property of a word; it's a measurement at a level.
+
+\subsection{Levels of analysis}
+
+The escalation ladder requires level-specific claims, so the levels need explicit definition. Eight levels are relevant, from fine-grained to coarse:
+
+\textbf{Token embedding}: the vector for a single token in a single context. The finest grain; directly observable.
+
+\textbf{Type embedding}: the aggregated vector for a word type across contexts. A derived quantity for contextual models; a primitive for static models like Word2Vec.
+
+\textbf{Attention head}: a single attention head's behaviour pattern across inputs. Sub-layer; the level at which induction heads (Section~\ref{sec:worked-example}) are identified.
+
+\textbf{Feature or direction}: a learned or discovered direction in representation space, such as a sparse autoencoder feature \citep{cunningham_et_al_2024_sparse_autoencoders} or a linear probe direction \citep{hewitt_manning_2019_structural_probe}. Sub-layer.
+
+\textbf{Circuit}: a connected subgraph of components implementing a specific behaviour \citep{conmy_et_al_2023_acdc, wang_et_al_2023_ioi}. Cross-layer; the level at which intervention evidence is strongest.
+
+\textbf{Layer}: the full representation at a single layer. The level at which most probing studies operate.
+
+\textbf{Model}: the whole model's behaviour or representation. The level at which cross-model convergence is assessed.
+
+\textbf{Deployed pipeline}: the model in its deployment context, including preprocessing, postprocessing, retrieval augmentation, and human feedback. The level at which stability under distribution shift matters.
+
+\textcite{belinkov_glass_2019_analysis_methods} note that the analysis method constrains what you can claim about level: a linear probe at the layer level tells you about layer-level geometry, not about attention-head-level or circuit-level structure. Claims should specify their level and their method.
+
+\subsection{Geometric caveats}
+
+Three methodological cautions constrain what cluster profiles can show.
+
+First, \term{anisotropy}. \textcite{ethayarajh_2019_contextual_embeddings_anisotropy} finds that \enquote{the contextualized representations of all words are not isotropic in any layer of the contextualizing model} (p.~1). If the representation space isn't uniformly distributed, cosine similarity is unreliable as a distance metric: two vectors can appear close because the space is compressed in that region, not because the items are genuinely similar. Cluster profiles measured by raw cosine distance may be artefacts of the geometry rather than reflections of meaningful structure.
+
+Second, \term{disentanglement limits}. \textcite{locatello_et_al_2019_disentanglement_assumptions} show that unsupervised recovery of independent factors of variation is impossible without inductive biases. Cluster profiles in learned representations may reflect entangled combinations of properties rather than the clean property clusters that HPC theory assumes. This connects to the superposition problem discussed in Section~\ref{subsec:spc}: a cluster profile encoded in superposition may be real but geometrically entangled with other profiles.
+
+Third, \term{goal-dependence}. \textcite{emerson_2020_goals_distributional_semantics} argues that \enquote{assessing long-term progress requires explicit long-term goals} (p.~1)~-- what the geometry is supposed to recover determines how it should be evaluated. A cluster profile that looks stable under one evaluation criterion may dissolve under another. The properties that count as \enquote{co-occurring} depend on what you're measuring and why.
+
+\subsection{What geometry alone doesn't give you}
+
+Three things that matter for the escalation ladder lie beyond geometric evidence.
+
+First, \term{correctness norms}. Cluster geometry reflects the training data, not the world. If the training data is biased, the geometry will faithfully encode the bias. A cluster profile can be geometrically perfect~-- stable, recoverable, well-separated~-- and systematically wrong about the domain it's supposed to represent. Geometry doesn't distinguish accurate from inaccurate clustering.
+
+Second, \term{referential anchoring}. Cluster structure is internal: it describes relationships between representations within the model. Whether those representations track anything outside the model is a separate question (Section~\ref{sec:reference}). Geometric proximity between \mention{dog} and \mention{cat} tells you the model treats them similarly; it doesn't tell you the model knows what dogs and cats are.
+
+Third, \term{stability guarantees}. A snapshot cluster~-- geometry measured at one time, on one dataset, with one model~-- can vanish under retraining, data shift, or objective change. Geometric evidence alone is Rung~1 evidence. Stability under perturbation (Rung~2) requires additional testing, and mechanism identification (Rung~3) requires the intervention evidence developed in Section~\ref{sec:escalation}.
 
 %% ============================================================
 %% SECTION 4: ESCALATION CRITERIA FOR STRONGER CLAIMS
@@ -125,31 +147,35 @@ TODO: Draft Section 3.
 
 % === SECTION 4 OPENER ===
 
-A cluster in an embedding space can support different strengths of claim depending on the evidence behind it. The question isn't whether clusters exist~-- they do, under virtually any training objective~-- but what kind of explanatory language a given cluster earns. This paper proposes a four-rung escalation ladder:
+If embedding clusters and property clusters share the same structure and the same inductive role (Section~\ref{sec:identity}), the remaining question is how deep the identity goes. A cluster profile that merely exists in the geometry earns different explanatory language from one that's maintained by identifiable mechanisms, and both differ from one that tracks worldly states. The escalation ladder makes these distinctions explicit:
 
 \begin{enumerate}
-  \item \textbf{Geometry-level cluster profile}: raw neighbourhood structure, co-variation, graded similarity. Descriptive, not yet explanatory.
-  \item \textbf{SPC-level stability}: the cluster persists under perturbation and supports induction. Stable, but mechanism-agnostic.
-  \item \textbf{HPC-level stabilizer story}: identifiable components preserve the cluster under drift, with an interventionally traceable account.
-  \item \textbf{Reference-level anchoring}: the cluster tracks worldly states under correctness norms. A separate burden that geometry alone can't discharge.
+  \item \textbf{Geometry-level cluster profile}: raw neighbourhood structure, co-variation, graded similarity. The structural identity holds here, but nothing more. Descriptive, not yet explanatory.
+  \item \textbf{SPC-level stability}: the cluster persists under perturbation and supports induction. The inductive identity holds: the cluster does projectible work. Stable, but mechanism-agnostic.
+  \item \textbf{HPC-level stabilizer story}: identifiable constitutive or maintaining mechanisms~-- not just etiological ones~-- preserve the cluster under drift, with an interventionally traceable account.
+  \item \textbf{Reference-level anchoring}: the cluster tracks worldly states under correctness norms. A separate burden requiring resources beyond cluster geometry, even if the identity holds at every lower rung.
 \end{enumerate}
 
-Each rung is defined by its evidential threshold, and transitions between rungs are operationalized via four discriminating tests introduced in Section~\ref{subsec:hpc}. Every claim in this section is parametrized to a \term{level of analysis}~-- token embedding, type embedding, layer, model, or deployed pipeline~-- and a cluster can sit on different rungs at different levels simultaneously. A model might show Rung~2 stability in its middle layers while its deployment-level profile degrades under distribution shift. Both assessments can be true at the same time; the framework requires that each be stated explicitly.
+Each rung is defined by its evidential threshold, and transitions between rungs are operationalized via four discriminating tests introduced in Section~\ref{subsec:hpc}. Every claim in this section is parametrized to a \term{level of analysis}~-- token embedding, type embedding, attention head, feature or direction, circuit, layer, model, or deployed pipeline~-- and a cluster can sit on different rungs at different levels simultaneously. A model might show Rung~2 stability in its middle layers while its deployment-level profile degrades under distribution shift. Both assessments can be true at the same time; the framework requires that each be stated explicitly.
 
 % === 4.1: RUNG 1 ===
 
 \subsection{Rung 1: geometry-level cluster profile}
 \label{subsec:geometry}
 
-The weakest claim one can make about an embedding cluster is that it's geometrically present: a set of representations occupies a distinguishable region of the space, exhibiting neighbourhood structure, graded similarity, and co-variation among properties. This is a \term{cluster profile}~-- a multi-property signature of use and co-variation in a representation space, stronger than a single feature, weaker than anchored reference, and compatible with graded membership.
+The weakest claim one can make about an embedding cluster is that it's geometrically present: a set of representations occupies a distinguishable region of the space, exhibiting neighbourhood structure, graded similarity, and co-variation among properties. This is a \term{cluster profile}~-- a multi-property signature of use and co-variation in a representation space. A cluster profile \emph{is} a property cluster in the HPC/SPC sense: items with shared features occupy overlapping regions. The structural identity holds at Rung~1. But nothing more: no stability guarantees, no mechanism story, no referential commitment.
 
-Both static and contextual embedding models produce cluster profiles, though with different geometric properties. Word2Vec's predictive objective and GloVe's co-occurrence objective each yield neighbourhood structure, but the neighbourhoods differ because the objectives weight different distributional signals \citep{mikolov_chen_corrado_dean_2013_word2vec, pennington_socher_manning_2014_glove}. Contextual models add a further dimension: the same word form occupies different positions across layers and contexts, so a token-level cluster profile differs from a type-level profile (averaged over contexts) and from a layer-level profile (the activations of one layer across inputs).
+Consider a single training run of a static embedding model. Words co-occurring in medical contexts~-- \mention{diagnosis}, \mention{symptom}, \mention{prognosis}~-- cluster together. The cluster profile is real: a nearest-neighbour query will find it. But retrain with a different random seed and the cluster may shift; swap the training corpus for legal text and it vanishes. Nothing in the frozen model maintains it, and the cluster reflects distributional co-occurrence, not a claim about medical categories.
+
+Both static and contextual embedding models produce cluster profiles, though with different geometric properties. Word2Vec's predictive objective and GloVe's co-occurrence objective each yield neighbourhood structure, but the neighbourhoods differ because the objectives weight different distributional signals \citep{mikolov_chen_corrado_dean_2013_word2vec, pennington_socher_manning_2014_glove}. Contextual models add further dimensions: the same word form occupies different positions across layers and contexts, so a token-level cluster profile differs from a type-level profile (averaged over contexts), from a layer-level profile (the activations of one layer across inputs), and from a sub-layer profile (the behaviour of individual attention heads, sparse autoencoder features, or identified circuits).
+
+Recent work formalizes these geometric properties. \textcite{park_et_al_2024_linear_representation} show that high-level concepts in LLMs correspond to directions in representation space, with causally separable concepts approximately orthogonal~-- a \term{causal inner product} structure that goes beyond mere clustering. \textcite{nanda_et_al_2023_emergent_linear} show that self-supervised sequence models spontaneously develop linear representations of task-relevant structure~-- in their case, board state in Othello~-- without explicit supervision on those features. Both are Rung~1 findings: they characterize what cluster profiles look like in modern models without addressing what maintains them.
 
 What does Rung~1 give you? Neighbourhood structure, graded similarity, and co-variation patterns. \textcite{tversky_1977_features_of_similarity} showed that similarity judgements are better modelled by shared and distinctive features than by metric distances, a result that supports cluster-profile talk without committing to the metric assumptions that cosine similarity imports.
 
-What Rung~1 doesn't give you is more important. A cluster profile is a snapshot: it could vanish under retraining, data shift, or objective change. It carries no stability guarantees, no mechanism story, and no referential commitment. And even as a snapshot, it requires geometric due diligence. \textcite{ethayarajh_2019_contextual_embeddings_anisotropy} showed that contextualized representations are anisotropic~-- tokens cluster in a narrow cone rather than filling the space~-- so raw cosine distances can be misleading without correction. A Rung~1 claim must survive this caveat to be worth making.
+Even as a snapshot, a cluster profile requires geometric due diligence. \textcite{ethayarajh_2019_contextual_embeddings_anisotropy} showed that contextualized representations are anisotropic~-- tokens cluster in a narrow cone rather than filling the space~-- so raw cosine distances can be misleading without correction. A Rung~1 claim must survive this caveat to be worth making.
 
-One might object that Rung~1 is trivially weak~-- just redescribing clustering statistics. That's the point. As \textcite{magnus_2014_nk_not_equal_hpc} argues, \enquote{something's being a natural kind is neither necessary nor sufficient for its being an HPC} (p.~1). Rung~1 is explicitly pre-kind: it registers geometric structure without earning any explanatory language about kinds, stability, or mechanism. The ladder starts here precisely because many claims in the literature stop here while using language that belongs higher up.
+One might object that Rung~1 is trivially weak~-- just redescribing clustering statistics. That objection is half right. The structural identity between embedding clusters and property clusters is easy to see; what's nontrivial is the inductive identity (the cluster supports projectibility), and that's a Rung~2 achievement. As \textcite{magnus_2014_nk_not_equal_hpc} argues, \enquote{something's being a natural kind is neither necessary nor sufficient for its being an HPC} (p.~1). Rung~1 is explicitly pre-kind: it registers geometric structure without earning any explanatory language about kinds, stability, or mechanism. The ladder starts here precisely because many claims in the literature stop here while using language that belongs higher up.
 
 % === 4.2: RUNG 2 ===
 
@@ -160,13 +186,21 @@ A cluster profile earns its first escalation when it persists across perturbatio
 
 Stability is the right default for embedding clusters because most show it without an identified preserving mechanism. The evidence takes several forms. \textcite{hewitt_manning_2019_structural_probe} demonstrated that syntactic tree distances are recoverable from contextualized representations via a learned linear transformation~-- a structural probe. This is a layer-level claim (typically strongest in BERT's middle-to-upper layers) showing that a cluster profile is recoverable, not just present. \textcite{coenen_et_al_2019_geometry_of_bert} found that semantic and syntactic information occupies distinct subspaces in BERT, a result consistent with stable sub-clustering within the overall geometry.
 
-Cross-model convergence provides further evidence. When independently trained models on similar data produce similar cluster profiles, the convergence suggests that the stability isn't accidental. It could reflect shared inductive biases, shared data structure, or both. Either way, the cluster passes the perturbation test: it survives changes to the specific training run.
+Cross-model convergence provides further evidence, and recent methods make it measurable. \textcite{kornblith_et_al_2019_cka} introduced Centered Kernel Alignment (CKA) as a similarity index for comparing representations across different networks, training runs, and architectures; they found that \enquote{neural networks trained from different random initializations develop representations with similar large principal components} (p.~1). \textcite{morcos_et_al_2018_pwcca} showed with Projection Weighted CCA that networks which generalize converge to more similar solutions than those which memorize~-- suggesting that task-relevant cluster structure is stable in a way that overfitting artefacts aren't. Both results are layer-level claims: the convergence holds at specific layers, not uniformly across the model.
 
 But what does stability evidence actually show? \textcite{pimentel_et_al_2020_information_theoretic_probing} caution that high mutual information between a probe's input and its target doesn't prove the model was \enquote{designed} to encode a given property. A sufficiently expressive probe can recover structure from representations that don't functionally use that structure. This matters for the escalation ladder: probing results support Rung~2 (the cluster is stable and recoverable) but not Rung~3 (a specific mechanism preserves it). The probe shows what's there, not why it's there or what keeps it there.
 
-What Rung~2 doesn't give you is an interventionally traceable story. Stability could be accidental~-- an artefact of shared inductive bias across model families. It could be a side effect of optimization: gradient descent on similar objectives over similar data converges to similar geometries for reasons that have nothing to do with preservation or correction. SPC-level language is appropriate here because it captures precisely this situation: the cluster is stable, explanatorily useful, and worth talking about, but the grounds of its stability remain unspecified.
+A probe might recover part-of-speech clusters from BERT's middle layers with high accuracy, but if ablating those layers doesn't degrade the model's syntactic performance, the cluster may be a geometric side effect rather than a functional component. That's still Rung~2~-- stable and real~-- but it doesn't earn mechanism language.
+
+A related complication is \term{superposition}. \textcite{elhage_et_al_2022_superposition} show that neural networks pack more features than they have dimensions by storing sparse features as nearly-orthogonal directions that interfere minimally. A cluster profile encoded in superposition might be recoverable by a probe yet geometrically entangled with other features in ways that confound stability claims. Superposition doesn't undermine Rung~2~-- the cluster may still be stable~-- but it complicates what stability means, since the \enquote{same} geometric region may encode multiple overlapping profiles.
+
+What Rung~2 doesn't give you is an interventionally traceable story. Stability could be accidental~-- an artefact of shared inductive bias across model families. It could be a side effect of optimization: gradient descent on similar objectives over similar data converges to similar geometries for reasons that have nothing to do with preservation or correction.
+
+Consider number representations in language models: many independently trained models place numerals in roughly linear order in their embedding spaces. This is stable across training runs (Rung~2), but the linearity might simply reflect the statistical regularity that \mention{7} appears in contexts intermediate between those of \mention{3} and \mention{12}. Without identifying what in the architecture maintains this ordering under perturbation, the stability is SPC-level~-- real but unexplained.
 
 The push upward comes from a philosophical direction. \textcite{kendig_grey_2020_epistemic_value_natural_kinds} argue that \enquote{it is not possible to evaluate the stability of a cluster of properties without taking stock of the metaphysical picture used to account for that stability} (p.~1). In other words, you can't fully assess what a stable cluster means unless you say something about what holds it together. This pressure~-- to move from \enquote{it's stable} to \enquote{here's what stabilizes it}~-- motivates the transition to Rung~3.
+
+An epistemic note: the Rung~2/3 boundary isn't a sharp metaphysical joint. A cluster doesn't stop being SPC and start being HPC at some threshold. The boundary is evidential~-- it reflects what we can currently show about the grounds of stability. As evidence improves (better intervention methods, more interpretable architectures), a cluster that looked SPC-level might turn out to have identifiable stabilizers all along. The framework tracks the state of the evidence, not the intrinsic nature of the cluster.
 
 A Rung~2 claim at one level doesn't transfer to another. Syntactic tree structure \citep{hewitt_manning_2019_structural_probe} is a layer-level claim, typically localized to specific layers of BERT-family models. The same model might show no comparable stability at the deployment level if the input distribution shifts. Level discipline remains mandatory.
 
@@ -177,40 +211,48 @@ A Rung~2 claim at one level doesn't transfer to another. Syntactic tree structur
 
 \posscite{slater_2015_different_kind_property_cluster_kind} SPC drops the grounding claim, but \textcite{martinez_2017_stable_property_clusters_and_grounds} argues that this move costs too much. The grounding claim \enquote{states that the epistemic value of natural kinds depends on the existence of some ground, such as an essence or mechanism, that binds the kind's properties together} (p.~1). If you want a cluster to do explanatory work (not just descriptive), you need to say what holds it together. This pressure motivates the transition from Rung~2 to Rung~3: from \enquote{the cluster is stable} to \enquote{here's what stabilizes it, and here's the evidence.}
 
-A \term{stabilizing mechanism} (ML-adapted) is a training or deployment organization that preserves a target cluster under perturbation, drift, or feedback, ideally with an interventionally traceable story. Mere task success or one-shot clustering isn't enough. This definition adapts \posscite{machamer_darden_craver_2000_thinking_about_mechanisms} mechanism template: \enquote{Mechanisms are entities and activities organized such that they are productive of regular changes from start or set-up to finish or termination conditions} (p.~4). The ML adaptation maps entities to system components (layers, attention heads, loss terms, feedback loops), activities to computations (forward passes, gradient updates, fine-tuning, RLHF), and organization to architecture plus training regime.
+The load-bearing distinction at Rung~3 is \posscite{glennan_2017_new_mechanical_philosophy} separation of etiological from constitutive mechanisms. An etiological mechanism is the historical process that produced a system and its capacities; a constitutive or maintaining mechanism is what currently holds the system together and preserves its behaviour under perturbation. Glennan is explicit: \enquote{it is important to distinguish the historical origin of a mechanism from its present constitution, organization, and capacities} because \enquote{it is possible to treat these aspects of a mechanism independently} (p.~125).
 
-The critical distinction at Rung~3 is between geometry-producing and geometry-preserving. A training objective can produce a cluster: gradient descent on a prediction loss concentrates related items in the same neighbourhood. That alone doesn't make the objective a stabilizer. A stabilizer preserves the cluster under perturbation or drift. Fine-tuning that restores a degraded cluster, RLHF that corrects drift, architectural constraints that maintain separation under distribution shift~-- these are candidate stabilizers. A one-shot training run that happens to produce a cluster and never runs again is not.
+In the ML case, training is etiological: gradient descent on a prediction loss produced the cluster geometry. Whether anything currently maintains that geometry is a further question, answerable only by intervention and perturbation evidence. This grounds the distinction between \emph{geometry-producing} and \emph{geometry-preserving}: a training objective can produce a cluster, but that alone doesn't make it a stabilizer. Fine-tuning that restores a degraded cluster, RLHF that corrects drift, architectural constraints that maintain separation under distribution shift~-- these are candidate stabilizers. A one-shot training run that produces a cluster and never runs again is not.
+
+Consider induction heads~-- attention heads that implement the [A][B]...[A]~$\rightarrow$~[B] pattern \citep{olsson_et_al_2022_induction_heads}. The etiological story is clear: training on sequences with repeated patterns produces them. But the constitutive story is incomplete. If the model is fine-tuned on data without repeated patterns, does the induction head degrade? If ablated, does a backup head compensate through active correction or passive redundancy? These are the questions Rung~3 demands, and Section~\ref{sec:worked-example} takes them up in detail.
+
+This distinction matters for evaluating evidence. Most mechanistic claims in the interpretability literature describe what \textcite{craver_darden_2013_in_search_of_mechanisms} call \term{how-plausibly schemas}: they describe how a mechanism might work \enquote{in a way that is consistent with the known evidence at a given time}, as opposed to \term{how-actually schemas} that describe how it in fact works (p.~95). Circuit-discovery and feature-decomposition results are typically how-plausibly: consistent with the evidence, but not validated against the full range of interventions that how-actually status requires. The four operational tests below push claims toward how-actually by specifying what additional evidence is needed.
 
 The transition from Rung~2 to Rung~3 is operationalized by four discriminating tests. Each is empirically assessable and level-specific.
 
-First, \textbf{drift behaviour}: does the cluster persist when training data shifts, context changes, or the model is updated? A cluster that degrades under distributional shift lacks stabilization. One that persists has something holding it together, even if the mechanism isn't yet identified. This is the minimal test and already required for Rung~2. At Rung~3, drift behaviour is necessary but not sufficient: the cluster must pass at least one additional test. Level: model-level or deployment-level.
+First, \textbf{drift behaviour}: does the cluster persist when training data shifts, context changes, or the model is updated? At Rung~3, drift behaviour is necessary but not sufficient: the cluster must pass at least one additional test. Off-the-shelf methods exist: CKA \citep{kornblith_et_al_2019_cka} and PWCCA \citep{morcos_et_al_2018_pwcca} track whether cluster structure remains stable across training runs and architectures. Level: model-level or deployment-level.
 
-Second, \textbf{intervention sensitivity}: does perturbing specific components~-- dimensions, layers, attention heads, loss terms~-- selectively degrade the cluster while leaving other clusters intact? If so, the perturbed component is a candidate stabilizer. Selective degradation distinguishes a genuine structural dependency from a global property of the space. Level: layer-level or component-level.
+Second, \textbf{intervention sensitivity}: does perturbing specific components selectively degrade the target cluster while leaving other clusters intact? The contrastive requirement is key: showing that a perturbation degrades everything isn't informative; showing that it degrades THIS cluster but not THAT cluster identifies a candidate stabilizer.
 
-Third, \textbf{correction or recovery}: after drift or perturbation, can retraining, fine-tuning, or feedback restore the original profile? If the cluster can be recovered, the restoration process is a candidate corrective stabilizer. This is stronger than mere persistence (drift behaviour) because it demonstrates active maintenance rather than passive resilience. Level: model-level or deployment-level.
+Two examples illustrate. \textcite{wang_et_al_2023_ioi} reverse-engineer the circuit GPT-2 Small uses for indirect object identification~-- sentences like \mention{When John and Mary went to the store, John gave a drink to}. They identify 26 attention heads across 7 functional classes (duplicate-token detectors, name movers, inhibition heads) and show that ablating specific heads selectively degrades this task while leaving others intact. That's contrastive intervention evidence: the perturbation is selective. But it's a snapshot of trained structure, not a demonstration that anything maintains it.
 
-Fourth, \textbf{deployment feedback}: do external signals~-- user corrections, downstream task performance, reinforcement signals~-- trigger updates that maintain or restore the cluster? This is the strongest form, closest to Boyd's original homeostatic vision: an ongoing process that detects deviation and corrects it. Few current systems meet this standard, but deployed recommendation systems with feedback loops and RLHF-tuned language models are candidates. Level: deployment-level by definition.
+\textcite{meng_et_al_2022_rome} take a complementary approach: they locate where GPT stores factual associations (middle-layer MLP modules) and edit them with rank-one weight updates. The edited facts generalize to paraphrases without degrading unrelated knowledge~-- further contrastive evidence. Other methods extend the repertoire: automated circuit discovery \citep{conmy_et_al_2023_acdc}, sparse autoencoder decomposition \citep{cunningham_et_al_2024_sparse_autoencoders}, and distributed interchange interventions for testing causal structure \citep{geiger_et_al_2024_das}. All provide intervention evidence (test~b), but none directly address tests~(c) or~(d). Level: layer-level or component-level.
 
-The cumulative logic is straightforward. Rung~2 requires evidence of~(a): the cluster survives perturbation. Rung~3 requires~(a) plus at least one of~(b),~(c), or~(d): surviving perturbation \emph{and} having an identifiable component responsible for the stability, or a demonstrable correction process, or an active feedback loop. All four together constitute the strongest available evidence for HPC-level stabilization.
+Third, \textbf{correction or recovery}: after drift or perturbation, can retraining, fine-tuning, or feedback restore the original profile? This is stronger than persistence because it demonstrates active maintenance rather than passive persistence. Concept erasure provides relevant tools: \textcite{belrose_et_al_2023_leace} achieve perfect linear concept erasure in closed form, and \textcite{ravfogel_et_al_2020_inlp} progressively remove linear information through iterative nullspace projection. If perfect erasure is achievable in one step, the representation may lack stabilizing mechanisms that would resist intervention~-- a negative indicator for Rung~3. Conversely, if erasure at early layers fails to prevent a concept from re-emerging downstream, that re-emergence is evidence for a maintaining mechanism. Level: model-level or deployment-level.
 
-Current ML practice provides evidence for Rung~3 in specific cases. \textcite{scholkopf_et_al_2021_causal_representation_learning} frame causal representation learning as \enquote{the discovery of high-level causal variables from low-level observations} (p.~1). When an architecture is designed to recover causal structure, the inductive biases function as designed stabilizers: they constrain the geometry to track specific variables, and this constraint can be tested by intervening on the architecture or the data. \textcite{koh_et_al_2020_concept_bottleneck_models} provide a concrete instance: concept bottleneck models force explicit concept intermediates, enabling intervention. \enquote{By construction, we can intervene on these concept bottleneck models by editing their predicted concept values and propagating these changes to the final prediction} (p.~1). This is interventional evidence (test~b), not just stability evidence.
+Fourth, \textbf{deployment feedback}: do external signals~-- user corrections, downstream task performance, reinforcement signals~-- trigger updates that maintain or restore the cluster? This is the strongest form, closest to Boyd's original homeostatic vision: an ongoing process that detects deviation and corrects it. RLHF-tuned models and deployed recommendation systems with feedback loops are candidates, but evidence that they maintain specific cluster profiles (rather than just improving aggregate performance) remains thin. Level: deployment-level by definition.
 
-\textcite{higgins_et_al_2017_beta_vae} illustrate a different path. The beta-VAE shows that factorization is an inductive-bias choice: setting $\beta > 1$ constrains the latent space to produce more disentangled representations. The $\beta$ parameter functions as a designed stabilizer for factorization, but it's a choice about the training objective, not a discovery about the data. This matters: Rung~3 doesn't require that the stabilizer be natural or inevitable, only that it be identifiable and that its contribution to the cluster's persistence be testable.
+The cumulative logic: Rung~2 requires evidence of~(a). Rung~3 requires~(a) plus at least one of~(b),~(c), or~(d). All four together constitute the strongest available evidence for HPC-level stabilization. In Craver and Darden's terms: evidence of~(a) alone is a \term{how-possibly schema}~-- it's consistent with a mechanism story but doesn't specify one. Adding~(b) raises the claim to \term{how-plausibly}: contrastive intervention evidence identifies candidate stabilizers. Adding~(c) or~(d) approaches \term{how-actually}: the system demonstrably corrects for perturbation or drift, narrowing the gap between postulated and observed mechanisms.
 
-Two objections need handling here. First, one might argue that mechanism talk is metaphorical when applied to ML systems. The four operational tests above make it non-metaphorical. Drift, intervention, correction, and feedback are all empirically assessable. The \posscite{machamer_darden_craver_2000_thinking_about_mechanisms} template is about entities, activities, and productive organization. ML systems have all three; the question is whether those features preserve specific cluster profiles, and that question has testable answers.
+Current evidence is unevenly distributed~-- a maturity gradient. Tests~(a) and~(b) have off-the-shelf methods and a growing empirical literature: CKA and activation patching are standard tools. Test~(c) has emerging methods (concept erasure, model editing) but few demonstrations of genuine recovery, as opposed to mere erasure. Test~(d) is largely aspirational~-- few deployed systems have been shown to maintain specific cluster profiles through feedback rather than just improving aggregate performance.
 
-Second, one might grant that training objectives produce clusters but deny that they're corrective stabilizers. This objection is correct, and conceding it is part of the framework's value. A training objective is geometry-producing. To count as a stabilizer, it must also be geometry-preserving: the same objective (or a related correction process) must maintain the cluster when the input distribution changes. A one-shot run that produces a cluster and never runs again is not a stabilizer, regardless of how good the resulting geometry looks.
+One might object that mechanism talk is metaphorical when applied to ML systems. It isn't. The four tests are empirically assessable: drift, intervention, correction, and feedback all have operational definitions and, increasingly, off-the-shelf methods. ML systems have entities (layers, heads, features), activities (forward passes, gradient updates), and organization (architecture plus training regime)~-- the elements of \posscite{machamer_darden_craver_2000_thinking_about_mechanisms} mechanism template. The question is whether those elements preserve specific cluster profiles, and that question has testable answers.
 
-\textcite{onishi_serpico_2021_hpc_without_mechanisms} charge that \enquote{the notion of homeostatic mechanism has never been fully explicated} (p.~1). The four operational tests above are the explication~-- not metaphysical definitions, but testable conditions for when mechanism language is earned. They won't satisfy everyone: someone who wants a purely metaphysical account of mechanisms will find them too pragmatic, and someone who thinks mechanism talk is inherently inapplicable to computational systems will find them too liberal. The framework's claim is more modest: these tests discriminate between cases where mechanism language adds explanatory value and cases where it doesn't, and that discrimination is what the escalation ladder needs.
+A different objection grants that training objectives produce clusters but denies they're corrective stabilizers. This objection is correct, and conceding it is part of the framework's value. A training objective is geometry-producing. To count as a stabilizer, it must also be geometry-preserving: it must maintain the cluster when the input distribution changes. A frozen model trained once and deployed without updates has no corrective mechanism, regardless of how good its geometry looks.
+
+\textcite{onishi_serpico_2021_hpc_without_mechanisms} charge that \enquote{the notion of homeostatic mechanism has never been fully explicated} (p.~1). The four operational tests above are the explication~-- not metaphysical definitions, but testable conditions for when mechanism language is earned.
 
 % === 4.4: RUNG 4 ===
 
 \subsection{Rung 4: reference-level anchoring}
 \label{subsec:reference-rung}
 
-Even a cluster with good stabilizers doesn't automatically refer. Rung~3 establishes that something identifiable holds the cluster together, but it says nothing about whether the cluster latches onto worldly entities or supports correctness norms across deployment contexts. \posscite{putnam_1975_meaning_of_meaning} Twin Earth scenario makes the structural point: internal representations can be identical while reference diverges. This holds at every level of analysis~-- token-level, layer-level, or deployment-level cluster geometry is internal structure.
+Even a cluster with good stabilizers doesn't automatically refer. Rung~3 establishes that something identifiable holds the cluster together, but it says nothing about whether the cluster latches onto worldly entities or supports correctness norms across deployment contexts. The point is vivid in cases of hallucination: a language model can generate a confident biography of a nonexistent scholar~-- complete with plausible institution, publication history, and research programme~-- whose internal representations are geometrically indistinguishable from those for real scholars. Same cluster structure, same co-variation patterns, same stability under perturbation. The geometry is fine; there's just nothing on the other end.
 
-What would Rung~4 require? Correctness norms across deployment contexts: not just that the cluster is stable, but that some clusterings are right and others wrong. Causal chains linking representations to worldly states: the cluster's structure must track something outside the model, not just reflect the distributional statistics of its training data. These are severe demands. Most current systems don't meet them, and many aren't designed to.
+This holds at every level of analysis~-- token-level, layer-level, or deployment-level cluster geometry is internal structure.
+
+What would Rung~4 require? Correctness norms across deployment contexts: not just that the cluster is stable, but that some clusterings are right and others wrong. Causal chains linking representations to worldly states: the cluster's structure must track something outside the model, not just reflect the distributional statistics of its training data. These are severe demands. Most current systems don't meet them, and many aren't designed to. Unlike Rungs~1--3, which have operational tests with off-the-shelf methods, Rung~4 is currently more a conceptual placeholder than a developed test battery. Its value is diagnostic: it makes visible the gap between cluster evidence and referential claims, even before the tests are fully operationalized.
 
 Section~\ref{sec:reference} develops this argument. For now, the structural point is what matters: the ladder has a fourth rung that geometry alone can't reach, and conflating Rungs~2 or~3 with Rung~4 is the most common slide in the literature. When researchers claim that a model \enquote{represents} a concept on the basis of probing or clustering evidence, they're typically offering Rung~2 evidence for a Rung~4 conclusion. The escalation ladder makes this gap visible. Reference is a deployment-level or pipeline-level concern. Token-level or layer-level cluster structure is orthogonal to it.
 
@@ -219,50 +261,155 @@ Section~\ref{sec:reference} develops this argument. For now, the structural poin
 \subsection{Applying the tests: a decision procedure}
 \label{subsec:procedure}
 
-The four rungs and four operational tests synthesize into a usable procedure. Given a claim about an embedding cluster, ask: is the cluster geometrically present (Rung~1)? Does it persist under perturbation (Rung~2)? Can you identify specific components whose perturbation selectively degrades it, and can you restore it after drift (Rung~3)? Does it track worldly states with correctness norms (Rung~4)?
+The four rungs and four operational tests synthesize into a decision procedure. Given a claim about an embedding cluster, ask: is the cluster geometrically present (Rung~1)? Does it persist under perturbation (Rung~2)? Can you identify specific components whose perturbation selectively degrades it, and can you restore it after drift (Rung~3)? Does it track worldly states with correctness norms (Rung~4)?
 
-Most claims in the current literature sit between Rungs~1 and~2. Probing studies that show recoverable structure without intervention evidence are Rung~2 at best. A few cases reach Rung~3: concept bottleneck models \citep{koh_et_al_2020_concept_bottleneck_models} offer intervention evidence, and causal representation learning \citep{scholkopf_et_al_2021_causal_representation_learning} builds stabilizer-like constraints into the architecture. Rung~4 is largely unearned in the technical literature, though it's frequently presupposed in informal discussion.
+Table~\ref{tab:ladder-summary} summarizes the relationship between rungs, the kind language each earns, and the evidence it requires.
+
+\begin{table}[ht]
+\centering
+\caption{The escalation ladder: what each rung earns and what it requires.}
+\label{tab:ladder-summary}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Rung & Kind language earned & Key evidence & Example \\
+\midrule
+1. Geometry & Cluster profile & Cosine similarity, probing & Word2Vec analogies \\
+2. SPC & Stable cluster & Cross-model convergence, ablation & CKA-measured subspaces \\
+3. HPC & Stabilized kind & Intervention, correction, drift & IOI circuit, ROME \\
+4. Reference & Anchored kind & Correctness norms, causal chains & (largely unearned) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Most claims in the current literature sit between Rungs~1 and~2. Probing studies that show recoverable structure without intervention evidence are Rung~2 at best. A few cases approach Rung~3: the IOI circuit \citep{wang_et_al_2023_ioi} and ROME editing \citep{meng_et_al_2022_rome} offer intervention evidence for specific clusters; concept bottleneck models \citep{koh_et_al_2020_concept_bottleneck_models} build interpretable intervention points into the architecture. Rung~4 is largely unearned in the technical literature, though it's frequently presupposed in informal discussion.
 
 The practical upshot: authors making claims about what vectors represent should specify the rung. A Rung~1 claim~-- this cluster exists in the geometry~-- requires different evidence from a Rung~3 claim~-- this cluster is maintained by identifiable components of the system. Conflating the two is the level-slide the framework warns against.
 
-\textcite{brigandt_kinds_without_talking_natural_kinds} argues for aim-relative pluralism about kinds: different downstream uses justify different classificatory standards. The same logic applies here. Robust similarity judgements may be satisfied with Rung~2 evidence~-- the cluster is stable and supports induction, and nothing more is needed. Causal explanations need Rung~3~-- you need to say what holds the cluster together and how you'd know if it broke. Referential claims need Rung~4. The framework doesn't prescribe a single threshold; it requires explicit declaration of which threshold is being applied and why.
+Both \textcite{brigandt_kinds_without_talking_natural_kinds} and \textcite{ereshefsky_1998_species_pluralism} argue for aim-relative pluralism about kinds: different downstream uses justify different classificatory standards. The same logic applies here. Robust similarity judgements may be satisfied with Rung~2 evidence~-- the cluster is stable and supports induction, and nothing more is needed. Causal explanations need Rung~3~-- you need to say what holds the cluster together and how you'd know if it broke. Referential claims need Rung~4. The framework doesn't prescribe a single threshold; it requires explicit declaration of which threshold is being applied and why.
 
 Level-parametrization cuts across the rungs. A system can score differently at different levels of analysis. A model might show Rung~2 at the layer level (stable syntactic subspaces in its middle layers) and Rung~1 at the deployment level (the cluster degrades under distribution shift). Both assessments can be true simultaneously, and both should be reported. The escalation ladder is a tool for precision, not a single verdict.
 
-Section~\ref{sec:worked-example} applies this procedure to a concrete case: the lifecycle of a cluster profile across pretraining, fine-tuning, and deployment.
+Section~\ref{sec:worked-example} applies this procedure to a concrete case: induction heads as a test of the ladder's discriminatory power.
 
 %% ============================================================
-%% SECTION 5: WORKED EXAMPLE
+%% SECTION 5: WORKED EXAMPLE -- INDUCTION HEADS (~1,500 words)
 %% ============================================================
-\section{A worked example: pretraining, fine-tuning, and deployment drift}
+\section{The ladder applied: induction heads as test case}
 \label{sec:worked-example}
 
-% Planned: Apply the escalation framework to the lifecycle of a cluster
-% profile across pretraining, fine-tuning, and deployment. This exercises
-% all four operational tests and all five levels of analysis.
+The escalation ladder is only useful if it discriminates~-- if different tests give different verdicts and the framework makes those differences visible. This section applies the full procedure to a concrete case: induction heads in transformer language models \citep{olsson_et_al_2022_induction_heads}. The evidence is published, the methods are reproducible, and the case crosses multiple levels of analysis.
 
-TODO: Draft Section 5.
+\subsection{Cluster profile (Rung~1)}
+
+Induction heads are attention heads that implement a simple pattern-completion algorithm: given a sequence [A][B]\ldots[A], they predict [B]. \textcite{olsson_et_al_2022_induction_heads} identify them by two properties: prefix matching (the head attends to tokens followed by the current token) and copying (the head's output boosts the logit of the attended-to token). Heads that satisfy both criteria cluster in a distinguishable region of head-behaviour space.
+
+This is a Rung~1 finding at the attention-head level. The cluster exists in the geometry: induction heads are identifiable, their behaviour is consistent, and they can be picked out by a classifier. But Rung~1 says nothing about whether the cluster is stable under perturbation or what maintains it.
+
+\subsection{Stability (Rung~2)}
+
+Three lines of evidence push induction heads to Rung~2. First, a \term{phase transition}: induction heads emerge abruptly during training, at roughly 2.5--5 billion tokens, producing a visible bump in the loss curve. Before the transition, in-context learning is weak; after it, the model can exploit repeated patterns. The transition is sharp and consistent across model sizes.
+
+Second, \term{cross-model convergence}: the same induction-head pattern appears across multiple model families and architectures. Olsson et al. show the phase transition in both standard transformers and modified architectures, suggesting the pattern is robust to architectural variation rather than an artefact of one configuration.
+
+Third, \term{ablation stability}: knocking out induction heads at test time selectively degrades in-context learning by approximately 20\% (from ${\sim}{-}0.4$ to ${\sim}{-}0.15$ nats) while leaving other capabilities intact. The degradation is specific to the cluster's function, not a general performance collapse.
+
+These three results establish Rung~2: the cluster is stable across training, across models, and under targeted perturbation. Level: attention-head-level (phase transition, ablation) and model-level (cross-model convergence).
+
+\subsection{The mechanism question (Rung~3)}
+
+The etiological story is straightforward. Training on sequences with repeated patterns produces induction heads. The loss function rewards next-token prediction; sequences with [A][B]\ldots[A] patterns provide gradient signal for heads that can copy [B]. The mechanism that produced the cluster is well understood.
+
+The constitutive story is incomplete. We know the circuit exists and what it does, but not what maintains it. Three of the four operational tests from Section~\ref{sec:escalation} can be applied:
+
+\textbf{Drift behaviour.} If induction heads are stable across the full training trajectory, that's evidence for persistence. And they are: once the phase transition occurs, the heads persist through the rest of training. But this could reflect path-dependent entrenchment rather than active maintenance. A stronger test would fine-tune the model on data without repeated patterns and check whether the heads degrade. This experiment hasn't been reported.
+
+\textbf{Intervention sensitivity.} Here the evidence is strong. \textcite{wang_et_al_2023_ioi} provide detailed contrastive intervention evidence for a related circuit~-- indirect object identification in GPT-2 Small~-- that includes induction heads as components. They identify 26 attention heads across 7 functional classes and show that ablating specific heads selectively degrades the IOI task while leaving other tasks intact. The circuit accounts for 87\% of the model's IOI performance. \textcite{conmy_et_al_2023_acdc} recover similar circuit structure automatically, confirming that the functional decomposition isn't an artefact of manual analysis. These are contrastive interventions in Glennan's sense: perturbing these components degrades this behaviour but not that one.
+
+\textbf{Correction or recovery.} Here the evidence is more complex than it first appears. \textcite{olsson_et_al_2022_induction_heads} report \term{backup heads}~-- additional attention heads that partially compensate when primary induction heads are ablated. \textcite{wang_et_al_2023_ioi} find a similar pattern: backup name mover heads \enquote{copy names to the correct position in the output, but only when regular Name-Mover Heads are ablated} (p.~2). The backup heads activate contingently~-- they don't contribute when primary heads are intact, but they do compensate when primary heads are removed. This is genuine functional compensation under perturbation, not mere noise.
+
+But this is what we might call \term{structural correction}~-- robustness arising from the system's organization~-- rather than \term{iterative correction}~-- an ongoing process that detects degradation and adjusts. In Glennan's terms, structural correction reflects constitutive organization (the mechanism's current arrangement of parts), while iterative correction requires maintaining activity (an ongoing process that preserves the phenomenon under perturbation; see \citealp[p.~115]{glennan_2017_new_mechanical_philosophy}). The backup heads don't detect damage and adjust their weights in response; the residual stream changes when primary heads are ablated, and the backup heads' existing weights happen to pick up the signal.
+
+Biological HPC kinds often achieve robustness through analogous structural redundancy~-- paired kidneys, genetic backup copies~-- rather than active monitoring. Such redundancy counts as partial evidence for Rung~3: the system has compensatory capacity that activates under perturbation. A stronger test would check whether backup heads' weights adapt during retraining after primary-head ablation. If they do, that's iterative correction~-- the system detects degradation and adjusts. If they don't, the compensation is structural: real and functionally significant, but produced by training (etiological) rather than maintained by an ongoing corrective process (constitutive).
+
+The fourth test~-- deployment feedback~-- doesn't apply. Induction heads operate in frozen models without deployment-level feedback loops.
+
+In Craver and Darden's terms, the induction-head story is a \term{how-plausibly schema} approaching how-actually for intervention evidence. We know what the circuit does (how-actually) but not what maintains it (how-plausibly at best). The IOI circuit analysis pushes further toward how-actually because it verifies three criteria: faithfulness, completeness, and minimality \citep{wang_et_al_2023_ioi}.
+
+\subsection{Reference (Rung~4)}
+
+Rung~4 doesn't apply here, and recognizing that is itself informative. Induction heads implement sequence copying: given [A][B]\ldots[A], predict [B]. There's no worldly referent for the [A][B] pattern. The cluster has clear geometry (Rung~1), demonstrated stability (Rung~2), and partial mechanism evidence (Rung~3), but reference isn't in play because the function is syntactic pattern-matching, not semantic anchoring.
+
+This is a feature of the framework, not a limitation. The ladder correctly identifies Rung~4 as inapplicable for this class of clusters, preventing the level-slide that would occur if someone claimed that induction heads \enquote{represent} abstract sequence structure in a referential sense.
+
+\subsection{Verdict}
+
+Induction heads sit firmly at Rung~2 with partial Rung~3 evidence. The breakdown:
+
+\begin{itemize}
+  \item \textbf{Rung~1} (geometry): Clear. Induction heads form an identifiable cluster in head-behaviour space. Level: attention-head.
+  \item \textbf{Rung~2} (stability): Strong. Phase transition, cross-model convergence, ablation specificity. Levels: attention-head and model.
+  \item \textbf{Rung~3} (mechanism): Mixed. Etiological story clear; constitutive story incomplete. Intervention evidence strong (IOI, ACDC); structural correction present (backup heads compensate contingently) but iterative correction untested. Level: component-level (circuit analysis).
+  \item \textbf{Rung~4} (reference): Not applicable. The function is syntactic, not referential.
+\end{itemize}
+
+The framework discriminates. It doesn't produce a single binary verdict~-- \enquote{induction heads are/aren't an HPC kind}~-- but a structured assessment that separates what we know from what we don't and identifies the specific evidence gaps that would push the verdict higher.
+
+The ladder also identifies experiments that haven't been run. The drift test predicts that fine-tuning a model on data without repeated patterns should degrade induction heads. If degradation occurs, the correction test asks whether continued training restores them~-- and if so, whether the restoration involves the same heads (iterative correction) or different ones (structural reorganization). This experiment sequence follows directly from the framework and would distinguish passive entrenchment from active maintenance, resolving the Rung~2/3 boundary for this case. The framework's value isn't only retrospective classification of published results; it generates a specific research programme for pushing existing evidence upward.
 
 %% ============================================================
-%% SECTION 6: REFERENCE AS SEPARATE BURDEN
+%% SECTION 6: REFERENCE AS SEPARATE BURDEN (~800 words)
 %% ============================================================
 \section{Why reference remains a separate burden}
 \label{sec:reference}
 
-% Planned: Develop the argument sketched in 4.4. Externalist constraints,
-% correctness norms, causal chains. Short section.
+The identity thesis (Section~\ref{sec:identity}) is internal: it concerns the clustering structure and inductive role within the model. Whether that structure tracks something outside the model is a separate question~-- and answering it requires resources that cluster geometry can't supply.
 
-TODO: Draft Section 6.
+\subsection{Why the identity is silent on reference}
+
+\posscite{putnam_1975_meaning_of_meaning} Twin Earth argument establishes the point. Two speakers can have identical internal states~-- identical beliefs, identical dispositions, identical patterns of use~-- yet differ in what their terms refer to, because reference depends on the external environment, not on internal organization alone. The same holds for vectors. Two models with identical cluster geometry can differ in what (if anything) their clusters track, because tracking is a relation between representations and worldly states, not a property of the representations themselves.
+
+This means that even perfect performance on Rungs~1 through~3~-- clear geometry, stable clusters, identifiable maintaining mechanisms~-- doesn't entail reference. A model could score Rung~3 across every level of analysis and still fail to refer, if its cluster structure reflects distributional regularities in the training data rather than causal-informational relations to the world.
+
+\subsection{The strongest case for LLM reference}
+
+\textcite{coelho_mollo_milliere_2026_vector_grounding_problem} offer the most developed argument that LLMs can achieve referential grounding. Their argument has two conditions, both teleosemantic: first, appropriate causal-informational relations between the model's representations and worldly states; second, a history of selection that endows the representations with a referential function. They argue that LLMs can meet both conditions even without multimodal input, because the training corpus mediates causal-informational contact with the world and the training process constitutes a selection history.
+
+This argument deserves charitable engagement. It correctly identifies that reference isn't a matter of internal geometry: no amount of cluster structure, however stable, suffices for grounding. It correctly locates the additional ingredients~-- causal-informational relations and selection history~-- outside the model's representational space. And it takes seriously the possibility that text-only training might supply those ingredients, which is a nontrivial and philosophically interesting claim.
+
+\subsection{Why this supports the geometry/reference split}
+
+The structural point is that both of Coelho Mollo and Milliere's conditions are external to cluster geometry. Causal-informational relations depend on the model's training data standing in appropriate relations to the world. Selection history depends on the training process having the right kind of functional structure. Neither comes from the clusters themselves.
+
+This means their argument, if successful, supplements rather than replaces cluster-level evidence. Referential grounding (if earned) would be a Rung~4 achievement that Rungs~1--3 can't deliver. But you still need to know where a cluster sits on Rungs~1--3 before asking about Rung~4. Consider a concrete case: a multimodal model trained on image-text pairs has a plausible claim to causal-informational contact with the world (images mediate perceptual access). If its \mention{dog} cluster is Rung~1 only~-- geometrically present but unstable across training runs~-- then the referential grounding, however genuine, rests on an unreliable internal structure. If it's Rung~3~-- maintained by identifiable architectural components~-- the grounding has a stable substrate. The escalation ladder remains necessary for assessing cluster quality independently of referential status.
+
+The converse also holds. If Coelho Mollo and Milliere's argument fails~-- if text-only training doesn't supply adequate causal-informational contact~-- that doesn't invalidate Rungs~1--3. A model can have stable, well-characterized cluster structure without referring to anything. SPC-level kind talk would still be appropriate; HPC-level talk would still be earnable through mechanism evidence. Reference is orthogonal, not hierarchically superior.
+
+\subsection{Concept erasure as negative evidence}
+
+Concept erasure provides one way to probe the depth of representational anchoring. \textcite{belrose_et_al_2023_leace} achieve perfect linear concept erasure in closed form: a single projection removes all linear information about a target concept from a representation. \textcite{ravfogel_et_al_2020_inlp} achieve similar results through iterative nullspace projection.
+
+If a concept can be erased by a linear projection, the representation was geometrically shallow~-- the concept was encoded in a single direction rather than distributed across the architecture. This doesn't settle reference directly, but it provides a negative indicator. A representation that can be removed by a rank-one update is unlikely to have the kind of deep architectural integration that would survive perturbation across deployment contexts. Conversely, if erasure at early layers fails to prevent a concept from re-emerging downstream, that re-emergence is evidence for architectural depth~-- the concept is maintained by the network's structure, not just stored in a linear subspace.
+
+The connection to reference is indirect but real. A concept that's geometrically shallow (erasable in one projection) and referentially unanchored (no causal-informational link to the world) is doubly vulnerable: it lacks both internal robustness and external grounding. A concept that's geometrically deep (resists erasure, re-emerges downstream) has at least the internal robustness that reference might build on~-- though depth without anchoring is still Rung~3 at best. Level: layer-level or model-level.
 
 %% ============================================================
-%% SECTION 7: CONCLUSION
+%% SECTION 7: CONCLUSION (~600 words)
 %% ============================================================
 \section{Conclusion}
 
-% Planned: Restate escalation rule, geometry/reference split,
-% one or two testable predictions.
+Embedding clusters and property clusters share the same clustering structure (by construction) and, more importantly, the same inductive role (nontrivially). The question isn't whether the parallel holds but how deep it goes. This paper has developed that question through an escalation ladder with four rungs, four operational tests, and a worked example that shows the framework discriminating.
 
-TODO: Draft conclusion.
+Two break-points limit the identity. First, training is etiological in \posscite{glennan_2017_new_mechanical_philosophy} sense: it produced the cluster geometry. Whether anything currently maintains that geometry under perturbation or drift is a separate, empirical question. Most embedding clusters have clear etiological stories and no identified maintaining mechanisms, which places them at Rung~2 (SPC-level stability) rather than Rung~3 (HPC-level stabilization). Second, cluster structure is internal. Whether it tracks worldly states is external. Even the strongest teleosemantic arguments for LLM reference \citep{coelho_mollo_milliere_2026_vector_grounding_problem} supplement rather than replace cluster-level evidence: their conditions are external to the clusters themselves.
+
+The escalation rule follows. SPC is the default vocabulary for embedding clusters. HPC language is earned only where identifiable maintaining mechanisms~-- not just etiological ones~-- preserve the cluster under perturbation, with interventionally traceable evidence. Reference is a separate burden that cluster geometry alone can't discharge. Authors making claims about what vectors represent should specify the rung: a Rung~1 claim (this cluster exists in the geometry) requires different evidence from a Rung~3 claim (this cluster is maintained by identifiable components), and both differ from a Rung~4 claim (this cluster tracks worldly states).
+
+Three predictions test the framework's empirical commitments.
+
+First, \textbf{SAE features should show cluster-profile structure}. If the property-cluster identity extends to sub-layer features, then features discovered by sparse autoencoders \citep{cunningham_et_al_2024_sparse_autoencoders} should exhibit the same neighbourhood structure, co-variation, and graded similarity that characterize cluster profiles at coarser levels. If SAE features instead show arbitrary, non-clustered organization~-- no co-variation patterns, no graded similarity~-- the identity thesis would be disconfirmed at the feature level.
+
+Second, \textbf{systems with active feedback loops should show stronger stabilization than frozen models}. RLHF-tuned models and deployed systems with retraining pipelines have candidate maintaining mechanisms that frozen models lack. The framework predicts that these systems should show higher Rung~3 scores on the operational tests~-- specifically, that their cluster profiles should resist drift under distribution shift and recover after perturbation more reliably than comparable frozen models. If frozen and feedback-tuned models show identical stabilization profiles, the connection between feedback loops and HPC-level maintenance would be weakened.
+
+Third, \textbf{improving cluster quality shouldn't automatically improve referential accuracy}. The geometry/reference split predicts that interventions targeting cluster structure (better separation, higher stability, more orthogonal features) should dissociate from interventions targeting referential grounding (causal contact with the world, multimodal anchoring). Specifically, improving a model's CKA convergence or probe accuracy shouldn't improve performance on grounding benchmarks that test whether representations track worldly states. If geometry-level and reference-level improvements covary perfectly, the split would need revision.
 
 \section*{Acknowledgements}
 

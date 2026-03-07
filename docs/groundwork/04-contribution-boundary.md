@@ -1,29 +1,42 @@
-# Contribution Boundary (Bridge vs Reply Paper)
+# Contribution Boundary (Identity Paper vs Reply Paper)
 
-## Core framing
-- Default bridge claim: many embedding spaces support SPC-like cluster profiles of use and co-variation.
-- Escalation rule: move from SPC language to HPC language only when identifiable stabilizers are shown.
-- Level discipline: claims must specify whether they concern token vectors, type vectors, layers, whole models, or deployed pipelines.
+## Core framing (identity paper, this project)
+- Identity thesis: vectors ARE property clusters (same clustering structure, same inductive role).
+- Escalation ladder: the ladder tells you how deep the identity goes (geometry -> SPC stability -> HPC stabilization -> reference).
+- Level discipline: claims must specify whether they concern token vectors, type vectors, attention heads, features/circuits, layers, whole models, or deployed pipelines.
 
-## This Bridge Paper Does
-- Builds a sustained SPC-to-embedding mapping, with explicit conditions for when stronger HPC language is warranted.
-- Distinguishes geometry-level success from reference-level success.
-- Proposes testable criteria for stabilizer adequacy in modern pipelines.
-- Makes level-specific claims rather than talking about \enquote{vectors} in the abstract.
+## This Identity Paper Does
+- Argues that embedding clusters and property clusters are structurally identical and share the same predictive/inductive role.
+- Introduces an escalation ladder grounded in Glennan's etiological/constitutive distinction and Craver & Darden's schema adequacy.
+- Distinguishes geometry-level identity from reference-level anchoring (the geometry/reference split).
+- Proposes testable criteria for when HPC-level mechanism language is earned.
+- Makes level-specific claims, including sub-layer levels (attention heads, features, circuits).
 
-## This Bridge Paper Does Not
-- Claim that vectors are literally HPCs simpliciter.
-- Infer reference-level success from geometry alone.
-- Treat a training objective as automatically a homeostatic mechanism.
-- Serve as a point-by-point reply to any single target paper.
+## This Identity Paper Does Not
+- Serve as a point-by-point reply to Coelho Mollo & Milliere (2026) or any single target paper.
 - Re-argue the entire teleosemantics tradition in full historical detail.
 - Commit to one final realism/anti-realism verdict for all latent spaces.
+- Settle whether LLMs achieve referential grounding. It shows that cluster geometry alone can't discharge that burden; it doesn't adjudicate teleosemantic claims about whether selection history and causal-informational relations do.
 
 ## Novelty vs Otsuka
 - Otsuka maps concept traditions onto ML model families.
-- This paper asks a different question: when does embedding geometry earn SPC/HPC-style explanatory language, and when does it not?
-- The novelty claim should be stated in three parts: mechanism-sensitive, reference-sensitive, and level-explicit.
+- This paper starts from structural identity (not bridge/analogy) and asks: given the identity, what explanatory language does it earn?
+- The novelty claim: identity thesis + Glennan's etiological/constitutive distinction + geometry/reference split + level discipline.
+
+## Engagement with Coelho Mollo & Milliere (2026)
+
+Their paper argues that LLMs can achieve referential grounding via teleosemantic conditions: (1) appropriate causal-informational relations to the world, and (2) a history of selection endowing representational function.
+
+**Division of labour:**
+- **This paper** (Section 6) acknowledges their argument as the strongest case that reference is achievable for LLMs, then notes that both of their conditions are external to cluster geometry. Causal-informational relations and selection history don't come from the clusters themselves. This supports the geometry/reference split: even if their teleosemantic story succeeds, it supplements rather than replaces cluster-level evidence. The escalation ladder remains necessary because referential grounding (if earned) is a Rung 4 achievement that Rungs 1--3 can't deliver.
+- **The reply paper** (`vector-grounding-problem_response`) does the full intervention: argues that referential grounding should be modelled as a graded cluster property (a "groundedness profile") rather than binary, and that teleosemantic selection history is one stabilizer among others (communicative calibration, inferential role, etc.).
+
+**What this paper says about Coelho Mollo & Milliere:**
+- Cite as the most developed argument for LLM referential grounding.
+- Acknowledge their five-way grounding taxonomy and agree that referential grounding is the relevant notion.
+- Note that their two conditions (causal-informational + selection) are external to the cluster geometry that our ladder assesses. The ladder measures internal structure; their conditions assess external relations.
+- Do NOT rebut their argument here. That's the reply paper's job.
 
 ## Non-overlap with `vector-grounding-problem_response`
-- Bridge focus: general framework + methodology across ML.
-- Reply focus: argument intervention in the VGP debate.
+- Identity paper focus: general framework + escalation criteria across ML. Reference is one rung of a four-rung ladder.
+- Reply paper focus: argument intervention in the VGP debate specifically. Detailed engagement with Coelho Mollo & Milliere's teleosemantic argument. Novel "groundedness profile" framing.
