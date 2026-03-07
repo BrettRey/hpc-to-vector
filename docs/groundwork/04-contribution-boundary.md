@@ -37,6 +37,12 @@ Their paper argues that LLMs can achieve referential grounding via teleosemantic
 - Note that their two conditions (causal-informational + selection) are external to the cluster geometry that our ladder assesses. The ladder measures internal structure; their conditions assess external relations.
 - Do NOT rebut their argument here. That's the reply paper's job.
 
+## Reference as a Cluster Concept: Division of Labour
+
+**This paper** (Section 4.4) flags reference as a cluster concept -- it bundles at least four theoretically distinct relations (teleosemantic selection, causal-informational coupling, communicative calibration, inferential-role structure) that can dissociate. It observes that the escalation ladder applies recursively: each strand can be assessed independently on the ladder. It notes which strands geometry speaks to (inferential-role structure) and which it doesn't (the external strands). It does NOT develop the full mechanism story for each strand.
+
+**The sister paper** (`vector-grounding-problem_response`) develops the full four-strand argument with mechanism evidence for each strand. It argues that referential grounding should be modelled as a graded cluster property (a "groundedness profile") and that the four strands have different stabilizers.
+
 ## Non-overlap with `vector-grounding-problem_response`
-- Identity paper focus: general framework + escalation criteria across ML. Reference is one rung of a four-rung ladder.
-- Reply paper focus: argument intervention in the VGP debate specifically. Detailed engagement with Coelho Mollo & Milliere's teleosemantic argument. Novel "groundedness profile" framing.
+- Identity paper focus: general framework + escalation criteria across ML. Reference is one rung of a four-rung ladder. The paper flags reference as a cluster concept and demonstrates recursive application of the ladder to its strands, but doesn't develop the strand-specific mechanism stories.
+- Reply paper focus: argument intervention in the VGP debate specifically. Detailed engagement with Coelho Mollo & Milliere's teleosemantic argument. Novel "groundedness profile" framing. Full development of each strand with mechanism evidence.
